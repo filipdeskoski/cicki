@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name – Mixing, Mastering & Production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dde2e6;--ink:#14202b;--mute:#566574;--line:#b9c2ca;--rec:#e4372c;--panel:#eef1f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px}
+nav b{font:700 20px "Bricolage Grotesque",sans-serif}
+nav a{margin-left:20px;text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.hero{padding:56px 0 48px}
+.hero h1{font-size:clamp(44px,9vw,104px);font-weight:800;letter-spacing:-.03em;max-width:12ch}
+.hero p{max-width:46ch;color:var(--mute);font-size:20px;margin:24px 0 0}
+.rec{display:inline-block;width:.45em;height:.45em;border-radius:50%;background:var(--rec);margin-left:.12em;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}}
+h2{font-size:34px;margin:56px 0 20px;font-weight:700}
+.track{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:12px}
+.play{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.play:hover{background:var(--ink);color:var(--panel)}
+.track.on .play{background:var(--rec);border-color:var(--rec);color:#fff}
+.play svg{width:20px;height:20px;fill:currentColor}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:8px}
+.meta h3{font-size:20px;font-weight:700}
+.meta span{color:var(--mute);font-size:15px}
+.wave{display:block;width:100%;height:56px;cursor:pointer}
+.err{color:var(--rec);font-size:14px;min-height:0;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 40px}
+.grid div{border-top:2px solid var(--ink);padding-top:12px}
+.grid h3{font-size:22px;margin-bottom:6px}
+.grid p{margin:0;color:var(--mute)}
+.contact{margin:64px 0 0;padding:48px 0 64px;border-top:2px solid var(--ink)}
+.contact a.big{font:800 clamp(26px,5vw,52px)/1.1 "Bricolage Grotesque",sans-serif;text-decoration:none;word-break:break-word}
+.contact a.big:hover{color:var(--rec)}
+.links{margin-top:20px;display:flex;gap:20px;flex-wrap:wrap}
+footer{color:var(--mute);font-size:14px;padding-bottom:32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <b id="brand"></b>
+    <div><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+  </nav>
+
+  <header class="hero">
+    <h1 id="headline"></h1>
+    <p id="intro"></p>
+  </header>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Selected work</h2>
+    <div id="tracks"></div>
+  </section>
+
+  <section id="services" aria-labelledby="svc-h">
+    <h2 id="svc-h">What I do</h2>
+    <div class="grid" id="services-list"></div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p style="margin:0 0 10px;color:var(--mute)">Have a project? Send me the stems or a rough idea.</p>
+    <a class="big" id="email"></a>
+    <div class="links" id="links"></div>
+  </section>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+/* ============ EDIT THIS SECTION ============ */
+const SITE = {
+  name: "Your Name",
+  headline: "Mixing, mastering & production",
+  intro: "I help artists finish records that sound the way they hear them. Based in Skopje, working with clients worldwide.",
+  email: "you@example.com",
+  links: [
+    { label: "SoundCloud", url: "https://soundcloud.com/yourname" },
+    { label: "Instagram", url: "https://instagram.com/yourname" },
+    { label: "Spotify", url: "https://open.spotify.com/artist/your-id" }
+  ],
+  services: [
+    { title: "Mixing", text: "Balanced, punchy mixes from your stems, with two rounds of revisions." },
+    { title: "Mastering", text: "Final loudness, tone and format delivery for streaming and release." },
+    { title: "Production", text: "Beats, arrangement and sound design, from sketch to finished track." }
+  ],
+  // Put your audio files in an "audio" folder next to this file and list them here.
+  tracks: [
+    { title: "Track title one", artist: "Artist name", role: "Mixed & mastered", year: 2026, src: "audio/track-1.mp3" },
+    { title: "Track title two", artist: "Artist name", role: "Produced & mixed", year: 2025, src: "audio/track-2.mp3" },
+    { title: "Track title three", artist: "Artist name", role: "Mastered", year: 2025, src: "audio/track-3.mp3" }
+  ]
+};
+/* ============================================ */
+
+const $ = id => document.getElementById(id);
+document.title = SITE.name + " – " + SITE.headline;
+$("brand").textContent = SITE.name;
+$("headline").innerHTML = SITE.headline.replace(/&/g,"&amp;") + '<span class="rec" aria-hidden="true"></span>';
+$("intro").textContent = SITE.intro;
+$("email").textContent = SITE.email; $("email").href = "mailto:" + SITE.email;
+$("foot").textContent = "© " + new Date().getFullYear() + " " + SITE.name;
+SITE.links.forEach(l => { const a = document.createElement("a"); a.href = l.url; a.textContent = l.label; a.target = "_blank"; a.rel = "noopener"; $("links").appendChild(a); });
+SITE.services.forEach(s => { const d = document.createElement("div"); d.innerHTML = "<h3></h3><p></p>"; d.children[0].textContent = s.title; d.children[1].textContent = s.text; $("services-list").appendChild(d); });
+
+const audio = new Audio(); audio.preload = "none";
+let current = null;
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const BARS = 120;
+
+function peaks(seed){ // placeholder shape, seeded by title
+  let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const out = []; let env = 0.5;
+  for (let i = 0; i < BARS; i++) {
+    h = (h * 1664525 + 1013904223) >>> 0;
+    const r = (h / 4294967296);
+    env = Math.max(.25, Math.min(1, env + (r - .5) * .35));
+    out.push(env * (.55 + r * .45));
+  }
+  return out;
+}
+
+function draw(t){
+  const c = t.canvas, ctx = c.getContext("2d"), dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== w * dpr) { c.width = w * dpr; c.height = h * dpr; }
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+  const step = w / BARS, played = t.progress * BARS;
+  t.peaks.forEach((p,i) => {
+    ctx.fillStyle = i < played ? "#e4372c" : "#14202b";
+    const bh = Math.max(3, p * h);
+    ctx.fillRect(i * step + 1, (h - bh) / 2, Math.max(1, step - 2), bh);
+  });
+}
+
+const tracks = SITE.tracks.map(tr => {
+  const el = document.createElement("article");
+  el.className = "track";
+  el.innerHTML = '<button class="play" aria-label="Play"></button><div><div class="meta"><h3></h3><span></span></div><canvas class="wave"></canvas><p class="err" role="status"></p></div>';
+  const t = { data: tr, el, progress: 0, peaks: peaks(tr.title), btn: el.querySelector(".play"), canvas: el.querySelector("canvas"), err: el.querySelector(".err") };
+  t.btn.innerHTML = PLAY;
+  el.querySelector("h3").textContent = tr.title;
+  el.querySelector(".meta span").textContent = tr.artist + " · " + tr.role + " · " + tr.year;
+  t.btn.addEventListener("click", () => toggle(t));
+  t.canvas.addEventListener("click", e => {
+    const r = t.canvas.getBoundingClientRect();
+    const f = (e.clientX - r.left) / r.width;
+    if (current !== t) start(t, () => { if (audio.duration) audio.currentTime = f * audio.duration; });
+    else if (audio.duration) audio.currentTime = f * audio.duration;
+  });
+  $("tracks").appendChild(el);
+  return t;
+});
+
+function start(t, after){
+  if (current && current !== t) { current.el.classList.remove("on"); current.btn.innerHTML = PLAY; current.btn.setAttribute("aria-label","Play"); }
+  current = t; audio.src = t.data.src; t.err.textContent = "";
+  audio.addEventListener("loadedmetadata", function f(){ audio.removeEventListener("loadedmetadata", f); if (after) after(); });
+  audio.play().catch(() => { t.err.textContent = "Couldn’t load " + t.data.src + ". Check the file name and that it’s in the audio folder."; });
+}
+function toggle(t){
+  if (current === t && !audio.paused) { audio.pause(); return; }
+  if (current === t) { audio.play(); return; }
+  start(t);
+}
+audio.addEventListener("play", () => { if (!current) return; current.el.classList.add("on"); current.btn.innerHTML = PAUSE; current.btn.setAttribute("aria-label","Pause"); });
+audio.addEventListener("pause", () => { if (!current) return; current.el.classList.remove("on"); current.btn.innerHTML = PLAY; current.btn.setAttribute("aria-label","Play"); });
+audio.addEventListener("timeupdate", () => { if (current && audio.duration) { current.progress = audio.currentTime / audio.duration; draw(current); } });
+audio.addEventListener("ended", () => { if (current) { current.progress = 0; draw(current); } });
+const redraw = () => tracks.forEach(draw);
+window.addEventListener("resize", redraw); redraw();
+if (document.fonts) document.fonts.ready.then(redraw);
+</script>
+</body>
+</html>
